@@ -66,7 +66,9 @@ Antes de generar `CHANGES.md`, **validá** estas condiciones. Si alguna falla, *
 | Check | Si falla |
 |-------|----------|
 | `knowledge-base/` existe en raíz | "Falta la KB. Corré primero `kb-creator` para generarla." |
-| `knowledge-base/` tiene los 10 canónicos | "KB incompleta. Faltan: [lista]. Corré `kb-creator` para completarla." |
+| `knowledge-base/` tiene el núcleo: `README.md`, `01`, `02`, `06`, `09`, `10` | "KB incompleta. Faltan: [lista]. Corré `kb-creator` para completarla." |
+
+`03`, `04`, `05`, `07` y `08` son condicionales: su ausencia no es un error. Leé los que existan.
 
 ### Output — ubicación
 
@@ -84,7 +86,7 @@ Si `state.kb.files` está vacío o ausente, caé al fallback de disco (comportam
 **Si standalone** (sin estado o fallback por `state.kb.files` vacío):
 corré los pre-checks normales y leé los archivos directamente de `knowledge-base/`.
 
-Leé **siempre** estos 4 canónicos (los más informativos):
+Leé **siempre que existan** estos 4 canónicos (los más informativos):
 1. `04_modelo_de_datos.md` → entidades y relaciones (revela orden de creación de tablas).
 2. `06_funcionalidades.md` → US y épicas (la unidad de cada change).
 3. `07_flujos_principales.md` → flujos E2E (revela qué changes son atómicos vs compuestos).
@@ -218,7 +220,7 @@ Tabla con columnas: `Paso | Agente A (Backend Core) | Agente B (Backend Aux) | A
 
 Antes de asignarlos, leé `knowledge-base/README.md`: lista los archivos temáticos (`11_` en adelante). Si un temático tiene el detalle de un change, listalo junto al núcleo. Nunca listes `knowledge-base/archivo/`.
 
-Listá **3 a 5 archivos** de la KB por change, con sección específica cuando aplique (`§2.1`, `§Auth`, `§Round lifecycle`).
+Listá **1 a 5 archivos existentes** de la KB por change, los que de verdad hagan falta,, con sección específica cuando aplique (`§2.1`, `§Auth`, `§Round lifecycle`).
 
 Priorizar:
 - Para auth: `03_actores_y_roles.md`, `05_reglas_de_negocio.md §Auth`, archivo de seguridad si existe.
@@ -307,7 +309,7 @@ equipo apruebe el cambio.
 
 ## Workflow
 
-1. Ejecutar pre-checks (existen los 10 canónicos de la KB).
+1. Ejecutar pre-checks (existe el núcleo de la KB).
 2. Leer los 4 canónicos obligatorios + los 3 opcionales si están.
 3. Identificar capacidades atómicas del sistema (cada una será un C-NN).
 4. Asignar C-NN secuenciales agrupados por FASES semánticas.
