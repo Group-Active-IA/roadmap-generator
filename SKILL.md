@@ -17,7 +17,7 @@ metadata:
 
 **Don't use when:**
 - No existe `knowledge-base/` en raíz (corré `kb-creator` primero).
-- Ya existe `CHANGES.md` en raíz completo y el usuario quiere actualizar uno solo (sugerí edición puntual en su lugar).
+- El usuario quiere corregir una sola ficha de un `CHANGES.md` existente (hacé la edición puntual). Para sumar trabajo o cambiar el plan, usá la variante `update`.
 
 ---
 
@@ -27,6 +27,7 @@ La invocación orquestada para la fase `roadmap` trae la variante confirmada del
 
 - `local-markdown`: generá `CHANGES.md` con la plantilla de esta skill. Si ya existe, conservá el archivo y devolvé el conflicto para resolverlo con el usuario.
 - `reuse`: abrí `CHANGES.md`, verificá que identifica trabajo y dependencias y devolvé la ruta y los IDs existentes sin escribir en el archivo. Conservá los IDs de la fuente aunque difieran de C-NN. El orquestador registra la reutilización. Si es un roadmap de equipo previo y la política de revisión no está, informá la diferencia y ofrecé una actualización puntual para agregarla con aprobación.
+- `update`: sumá trabajo o cambiá el plan sobre un `CHANGES.md` existente. Ver «Variante `update`».
 
 En uso independiente, generá el roadmap solo si falta. Cuando exista, proponé una revisión puntual y esperá confirmación antes de modificarlo.
 
@@ -36,6 +37,24 @@ responsables y estados operativos. Derivá la publicación a `active-roadmap`,
 que requiere vista previa y confirmación. Generar o reutilizar el roadmap solo
 produce resultados locales. Conservá los vínculos y las observaciones
 registrados en `.active-stack/roadmap-state.json`.
+
+## Variante `update`
+
+No regenera el roadmap: conserva fichas, IDs y campos existentes.
+
+1. **Impacto, sin escribir.** Leé `CHANGES.md`, el `README.md` de la KB y los archivos que toque el cambio. Listá fichas nuevas, fichas pendientes que cambian o se retiran, fichas en curso afectadas, responsables alcanzados y trabajo hecho que se pierde. Si el orquestador pide solo el impacto, terminá acá.
+2. **Aprobación.** Escribí solo lo aprobado y usá un respaldo de `CHANGES.md` antes.
+3. **Fichas nuevas** con IDs nuevos, a continuación del mayor que haya existido.
+4. **En curso** (`Estado` distinto de `[ ]` y `[x]`): no se tocan. El ajuste va en una ficha nueva que depende de ellas.
+5. **Pendientes que cambian:** editá su `Scope` y su `Leer antes`. Las que ya no van se archivan como `retirada` y se ajustan las dependencias que apuntaban a ellas.
+6. **Archivar lo terminado.** Copiá cada ficha `[x]` completa a `knowledge-base/archivo/roadmap.md`. En `CHANGES.md` queda, bajo `## Archivadas`, su encabezado `### [C-NN]` y sus campos de una línea, sin `Scope` ni `Leer antes`, con `Estado` en `[x]` archivada y `- **Archivada en**: knowledge-base/archivo/roadmap.md`. Así las dependencias siguen resolviendo.
+7. **Recalculá** árbol, gates, camino crítico y plan por agente solo con las fichas sin terminar.
+8. **Verificá.** En modo equipo corré `fichas.sh|fichas.bat verify` hasta `ok: true`. Ofrecé el reparto de las fichas nuevas.
+9. Actualizá `state.roadmap.changes` con todos los IDs vigentes y archivados.
+
+Si el proyecto usa ClickUp, derivá la publicación a `active-roadmap`. Las fichas archivadas no se vuelven a publicar.
+
+---
 
 ## Critical Patterns
 
@@ -69,6 +88,8 @@ Leé **siempre** estos 4 canónicos (los más informativos):
 2. `06_funcionalidades.md` → US y épicas (la unidad de cada change).
 3. `07_flujos_principales.md` → flujos E2E (revela qué changes son atómicos vs compuestos).
 4. `08_arquitectura_propuesta.md` → patrones (revela infraestructura previa necesaria).
+
+Leé también `knowledge-base/README.md` y cada archivo temático que describa funcionalidades, pantallas o integraciones. No leas `knowledge-base/archivo/`.
 
 Leé **opcionalmente** estos si están:
 - `03_actores_y_roles.md` → para changes de auth + RBAC.
@@ -194,7 +215,9 @@ Tabla con columnas: `Paso | Agente A (Backend Core) | Agente B (Backend Aux) | A
 
 ### Reglas para "Leer antes"
 
-Listá **3 a 5 archivos canónicos** de la KB por change, con sección específica cuando aplique (`§2.1`, `§Auth`, `§Round lifecycle`).
+Antes de asignarlos, leé `knowledge-base/README.md`: lista los archivos temáticos (`11_` en adelante). Si un temático tiene el detalle de un change, listalo junto al núcleo. Nunca listes `knowledge-base/archivo/`.
+
+Listá **3 a 5 archivos** de la KB por change, con sección específica cuando aplique (`§2.1`, `§Auth`, `§Round lifecycle`).
 
 Priorizar:
 - Para auth: `03_actores_y_roles.md`, `05_reglas_de_negocio.md §Auth`, archivo de seguridad si existe.
