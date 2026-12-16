@@ -63,5 +63,20 @@ class RoadmapContractTests(unittest.TestCase):
         self.assertRegex(SKILL, r"(?i)sin estos campos.*siguen")
 
 
+    def test_update_variant_archives_done_fichas_without_breaking_dependencies(self):
+        section = SKILL.split("## Variante `update`", 1)[1].split("## Critical Patterns", 1)[0]
+        for text in ("Impacto, sin escribir", "IDs nuevos", "knowledge-base/archivo/roadmap.md", "## Archivadas", "no se tocan"):
+            self.assertIn(text, section)
+
+    def test_thematic_kb_files_reach_read_before_lists(self):
+        self.assertIn("knowledge-base/README.md", SKILL)
+        self.assertIn("Nunca listes `knowledge-base/archivo/`", SKILL)
+
+
+    def test_closing_a_cycle_archives_the_previous_roadmap(self):
+        self.assertIn("Cierre de ciclo", SKILL)
+        self.assertIn("knowledge-base/archivo/roadmap-<ciclo>.md", SKILL)
+
+
 if __name__ == "__main__":
     unittest.main()
