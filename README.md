@@ -40,7 +40,7 @@ Diferencias clave con un roadmap simple:
 
 Antes de invocar esta skill necesitás:
 
-**Base de conocimiento generada** en `knowledge-base/` (raíz). Si falta la KB o alguno de sus 10 archivos canónicos, la skill te avisa y se detiene sin escribir.
+**Base de conocimiento generada** en `knowledge-base/` (raíz). Si falta la KB o algún archivo de su núcleo, la skill te avisa y se detiene sin escribir.
 
 ---
 

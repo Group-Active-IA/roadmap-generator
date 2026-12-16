@@ -232,7 +232,7 @@ Antes de devolver el archivo al usuario, verificá:
 - [ ] Cada change tiene exactamente 5 campos: Estado, Scope, Dependencias, Governance, Leer antes. En modo equipo suma Resultado, Zona, Requiere, Modo y Responsable, y `Depende de` reemplaza a Dependencias.
 - [ ] La sección «Revisión de PR en equipo» fija el responsable por orden del roadmap y el respaldo independiente.
 - [ ] En modo equipo, `fichas.sh|fichas.bat verify` termina con `ok: true`.
-- [ ] Cada "Leer antes" tiene 3 a 5 archivos KB con sección cuando aplique.
+- [ ] Cada "Leer antes" tiene 1 a 5 archivos KB que existen, con sección cuando aplique.
 - [ ] El Scope tiene bullets operacionales (modelos, endpoints, migraciones, tests).
 - [ ] Cada Governance tiene uno de los 4 niveles: BAJO, MEDIO, ALTO, CRITICO.
 - [ ] Los changes están agrupados en FASES con nombres semánticos (no "Fase 1, 2, 3" pelados).

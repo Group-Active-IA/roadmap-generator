@@ -78,5 +78,10 @@ class RoadmapContractTests(unittest.TestCase):
         self.assertIn("knowledge-base/archivo/roadmap-<ciclo>.md", SKILL)
 
 
+    def test_conditional_kb_files_may_be_absent(self):
+        self.assertIn("su ausencia no es un error", SKILL)
+        self.assertNotIn("los 10 canónicos", SKILL)
+
+
 if __name__ == "__main__":
     unittest.main()
