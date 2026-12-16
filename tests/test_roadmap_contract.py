@@ -73,5 +73,10 @@ class RoadmapContractTests(unittest.TestCase):
         self.assertIn("Nunca listes `knowledge-base/archivo/`", SKILL)
 
 
+    def test_closing_a_cycle_archives_the_previous_roadmap(self):
+        self.assertIn("Cierre de ciclo", SKILL)
+        self.assertIn("knowledge-base/archivo/roadmap-<ciclo>.md", SKILL)
+
+
 if __name__ == "__main__":
     unittest.main()

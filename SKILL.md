@@ -48,6 +48,7 @@ No regenera el roadmap: conserva fichas, IDs y campos existentes.
 4. **En curso** (`Estado` distinto de `[ ]` y `[x]`): no se tocan. El ajuste va en una ficha nueva que depende de ellas.
 5. **Pendientes que cambian:** editá su `Scope` y su `Leer antes`. Las que ya no van se archivan como `retirada` y se ajustan las dependencias que apuntaban a ellas.
 6. **Archivar lo terminado.** Copiá cada ficha `[x]` completa a `knowledge-base/archivo/roadmap.md`. En `CHANGES.md` queda, bajo `## Archivadas`, su encabezado `### [C-NN]` y sus campos de una línea, sin `Scope` ni `Leer antes`, con `Estado` en `[x]` archivada y `- **Archivada en**: knowledge-base/archivo/roadmap.md`. Así las dependencias siguen resolviendo.
+   **Cierre de ciclo** (por ejemplo, el MVP): si el usuario cierra el ciclo, copiá además el `CHANGES.md` anterior entero a `knowledge-base/archivo/roadmap-<ciclo>.md` y armá el nuevo con `## Archivadas` y las fases del trabajo nuevo. Sin trabajo nuevo, quedan solo las archivadas y una nota de ciclo cerrado. Las fichas sin terminar siguen activas salvo que el usuario las retire.
 7. **Recalculá** árbol, gates, camino crítico y plan por agente solo con las fichas sin terminar.
 8. **Verificá.** En modo equipo corré `fichas.sh|fichas.bat verify` hasta `ok: true`. Ofrecé el reparto de las fichas nuevas.
 9. Actualizá `state.roadmap.changes` con todos los IDs vigentes y archivados.
